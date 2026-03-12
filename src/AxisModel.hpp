@@ -1,0 +1,36 @@
+#pragma once
+
+#include <QPair>
+#include <QString>
+#include <QFont>
+#include <QColor>
+
+class AxisModel
+{
+public:
+    explicit AxisModel (Qt::Alignment orintation);
+    QColor const & axisColor () const;
+    QString const & label () const;
+    QColor const & labelColor () const;
+    QFont const & labelFont () const;
+    Qt::Orientation labelOrientation () const;
+    qreal max () const;
+    qreal min () const;
+    QPair<qreal, qreal> range () const;
+    void setAxisColor (QColor const & axisColor);
+    void setLabel (QString const & labelString);
+    void setLabelColor (QColor const & labelColor);
+    void setLabelFont (QFont const & labelFont);
+    void setMax (qreal max);
+    void setMin (qreal min);
+    void setOrientation (Qt::Orientation orientation);
+    void setRange (qreal min, qreal max);
+private:
+    Qt::Alignment       _alignment;
+    QColor              _axisColor;
+    QString             _label;
+    QColor              _labelColor;
+    QFont               _labelFont;
+    Qt::Orientation     _labelOrientation;
+    QPair<qreal, qreal> _range;
+};

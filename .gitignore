@@ -1,0 +1,7 @@
+.git
+.qtc_clangd
+build
+ui_*
+Makefile
+.qmake.stash
+*pro.user
