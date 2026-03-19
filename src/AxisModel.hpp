@@ -8,7 +8,8 @@
 class AxisModel
 {
 public:
-    explicit AxisModel (Qt::Alignment orintation);
+    explicit AxisModel (Qt::Alignment align);
+    Qt::Alignment alignment () const;
     QColor const & axisColor () const;
     QString const & label () const;
     QColor const & labelColor () const;
@@ -17,6 +18,7 @@ public:
     qreal max () const;
     qreal min () const;
     QPair<qreal, qreal> range () const;
+    void setAlgnment (Qt::Alignment align);
     void setAxisColor (QColor const & axisColor);
     void setLabel (QString const & labelString);
     void setLabelColor (QColor const & labelColor);

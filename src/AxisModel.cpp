@@ -1,14 +1,20 @@
 #include "AxisModel.hpp"
 
-AxisModel::AxisModel (Qt::Orientation orientation)
-    : _axisColor(Qt::black)
-    , _label(QString())
-    , _labelColor(Qt::black)
-    , _labelFont(QFont())
-    , _labelOrientation(orientation)
-    , _range()
+AxisModel::AxisModel (Qt::Alignment align)
+    : _alignment{align}
+    , _axisColor{Qt::black}
+    , _label{QString()}
+    , _labelColor{Qt::black}
+    , _labelFont{QFont{}}
+    , _labelOrientation{Qt::Vertical}
+    , _range{-10.0, 10.0}
 {
 
+}
+
+Qt::Alignment AxisModel::alignment () const
+{
+    return _alignment;
 }
 
 QColor const & AxisModel::axisColor () const
@@ -48,7 +54,12 @@ qreal AxisModel::min () const
 
 QPair<qreal, qreal> AxisModel::range () const
 {
-    return _range.second;
+    return _range;
+}
+
+void AxisModel::setAlgnment (Qt::Alignment align)
+{
+    _alignment = align;
 }
 
 void AxisModel::setAxisColor (QColor const & axisColor)
@@ -73,21 +84,22 @@ void AxisModel::setLabelFont (QFont const & labelFont)
 
 void AxisModel::setMax (qreal max)
 {
-
+    _range.second = max;
 }
 
 void AxisModel::setMin (qreal min)
 {
-
+    _range.first = min;
 }
 
 void AxisModel::setOrientation (Qt::Orientation orientation)
 {
-
+    _labelOrientation = orientation;
 }
 
 void AxisModel::setRange (qreal min, qreal max)
 {
-
+    _range.first = min;
+    _range.second = max;
 }
 

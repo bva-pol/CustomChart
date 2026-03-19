@@ -4,14 +4,17 @@
 
 #include <QWidget>
 
+class ChartScene;
+
 class ChartWidget : public QWidget
 {
     Q_OBJECT
 
 public:
-    ChartWidget (QWidget *parent = nullptr);
+    explicit ChartWidget (QWidget *parent = nullptr);
     ~ChartWidget ();
 
 private:
-    Ui::ChartWidget ui;
+    Ui::ChartWidget  ui;
+    ChartScene     * _scene;
 };

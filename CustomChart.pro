@@ -14,15 +14,20 @@ OBJECTS_DIR = build/.obj
 UI_DIR = src/ui/include
 
 SOURCES += \
+    src/AxisItem.cpp \
     src/AxisModel.cpp \
     src/ChartScene.cpp \
+    src/ChartView.cpp \
     src/main.cpp \
     src/ChartWidget.cpp
 
 HEADERS += \
+    src/AbstractItem.hpp \
     src/AxisModel.hpp \
     src/ChartScene.hpp \
-    src/ChartWidget.hpp
+    src/ChartView.hpp \
+    src/ChartWidget.hpp \
+    src/Item.hpp
 
 FORMS += \
     src/ui/ChartWidget.ui
