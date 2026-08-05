@@ -1,10 +1,9 @@
 #pragma once
 
-#include "ui_ChartWidget.h"
-
 #include <QWidget>
 
 class ChartScene;
+class ChartView;
 
 class ChartWidget : public QWidget
 {
@@ -15,6 +14,6 @@ public:
     ~ChartWidget ();
 
 private:
-    Ui::ChartWidget  ui;
+    ChartView      * _view;
     ChartScene     * _scene;
 };
