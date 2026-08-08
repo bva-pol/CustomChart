@@ -1,11 +1,10 @@
 #pragma once
 
-#include "ui_ChartWidget.h"
-
 #include <QWidget>
 
 class AxisModel;
 class ChartScene;
+class ChartView;
 
 using AxisModelPtr = std::shared_ptr<AxisModel>;
 
@@ -18,7 +17,7 @@ public:
     virtual ~ChartWidget () override;
 
 private:
-    Ui::ChartWidget  ui;
+    ChartView      * _view;
     ChartScene     * _scene;
     AxisModelPtr     _xAxis;
     AxisModelPtr     _yAxis;
