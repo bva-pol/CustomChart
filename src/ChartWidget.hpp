@@ -4,7 +4,10 @@
 
 #include <QWidget>
 
+class AxisModel;
 class ChartScene;
+
+using AxisModelPtr = std::shared_ptr<AxisModel>;
 
 class ChartWidget : public QWidget
 {
@@ -12,9 +15,13 @@ class ChartWidget : public QWidget
 
 public:
     explicit ChartWidget (QWidget *parent = nullptr);
-    ~ChartWidget ();
+    virtual ~ChartWidget () override;
 
 private:
     Ui::ChartWidget  ui;
     ChartScene     * _scene;
+    AxisModelPtr     _xAxis;
+    AxisModelPtr     _yAxis;
+    AxisModelPtr     _xAxis1;
+    AxisModelPtr     _yAxis1;
 };

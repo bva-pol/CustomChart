@@ -1,4 +1,5 @@
 #include "AxisModel.hpp"
+#include <QDebug>
 
 AxisModel::AxisModel (Qt::Alignment align)
     : _alignment{align}
@@ -37,6 +38,11 @@ QFont const & AxisModel::labelFont () const
     return _labelFont;
 }
 
+QLineF const & AxisModel::line () const
+{
+    return _line;
+}
+
 Qt::Orientation AxisModel::labelOrientation () const
 {
     return _labelOrientation;
@@ -50,6 +56,11 @@ qreal AxisModel::max () const
 qreal AxisModel::min () const
 {
     return _range.first;
+}
+
+PointsVector const & AxisModel::points () const
+{
+    return _points;
 }
 
 QPair<qreal, qreal> AxisModel::range () const
@@ -82,6 +93,16 @@ void AxisModel::setLabelFont (QFont const & labelFont)
     _labelFont = labelFont;
 }
 
+void AxisModel::setLabelOrientation (Qt::Orientation orientation)
+{
+    _labelOrientation = orientation;
+}
+
+void AxisModel::setLine (QLineF const & line)
+{
+    _line = line;
+}
+
 void AxisModel::setMax (qreal max)
 {
     _range.second = max;
@@ -92,14 +113,19 @@ void AxisModel::setMin (qreal min)
     _range.first = min;
 }
 
-void AxisModel::setOrientation (Qt::Orientation orientation)
+void AxisModel::setPoints (PointsVector const & points)
 {
-    _labelOrientation = orientation;
+    _points = points;
 }
 
 void AxisModel::setRange (qreal min, qreal max)
 {
     _range.first = min;
     _range.second = max;
+}
+
+void AxisModel::update ()
+{
+
 }
 

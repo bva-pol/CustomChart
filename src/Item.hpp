@@ -2,25 +2,30 @@
 
 #include "AbstractItem.hpp"
 
+#include <QDebug>
+
 template <typename ItemModelT>
 class Item : public AbstractItem
 {
 public:
-    explicit Item (ItemModelT * const model, QGraphicsItem * parent = nullptr)
-        : AbstractItem(parent)
-        , _model(model) {
+    explicit Item (std::shared_ptr<ItemModelT> const & modelPtr, QGraphicsItem * parentGrItem = nullptr)
+        : AbstractItem{parentGrItem}
+        , _modelPtr{modelPtr} {
         init();
+        qDebug() << _modelPtr.use_count();
     }
     virtual ~Item () override {}
     virtual QRectF boundingRect () const override;
     virtual void init () override;
-    ItemModelT const * model () const { return _model; }
+    std::shared_ptr<ItemModelT> const & model () const { return _modelPtr; }
     virtual void paint (QPainter * painter
-                       , QStyleOptionGraphicsItem const * option
-                       , QWidget * widget = 0) override;
+                       , QStyleOptionGraphicsItem const * option = nullptr
+                       , QWidget * widget = nullptr) override;
     virtual QPainterPath shape() const override;
-    virtual void update () override;
+    virtual void customUpdate () override;
 
 private:
-    ItemModelT * const _model;
+    std::shared_ptr<ItemModelT> _modelPtr;
 };
+
+// using AxisItem = Item<AxisModel>;
